@@ -1,0 +1,12 @@
+{
+  "name": "error-colorizer",
+  "version": "1.0.0",
+  "description": "Colorize types in error messages",
+  "license": "ISC",
+  "author": "Julien Desrosiers <julien@desrosiers.org>",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
