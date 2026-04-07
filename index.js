@@ -1,3 +1,5 @@
+process.stdin.setEncoding('utf8');
+
 const colorize = (colorNumber) => {
   return (text) => {
     return `\x1b[${colorNumber}m${text}\x1b[0m`
@@ -17,8 +19,6 @@ const colorize = (colorNumber) => {
 // console.log(`color is ${magenta("magenta")}`);
 // console.log(`color is ${cyan("cyan")}`);
 
-var example = `Cannot implicitly convert type 'System.Threading.Tasks.Task<System.Collections.Generic.List<System.Collections.Generic.IEnumerable<Budget.Web.Models.BudgetLine>>>' to 'System.Collections.Generic.List<System.Collections.Generic.IEnumerable<Budget.Web.Models.BudgetLine>>'`
-
 
 const tokenizeQuotes = (str) => {
   var [warning, firstType, to, secondType, _] = str.split("'")
@@ -30,11 +30,6 @@ const tokenizeTypes = (str) => {
   var lastType = typeTokens[typeTokens.length-1].split('>')
   return [...typeTokens.slice(0, -1), lastType[0]]
 }
-
-let [warning, firstType, to, secondType] = tokenizeQuotes(example)
-
-let firstTypeTokens = tokenizeTypes(firstType)
-let secondTypeTokens = tokenizeTypes(secondType)
 
 const formatType = (tokens, colorMap) => {
   let str = ''
@@ -68,21 +63,34 @@ function getColorCodes(referenceArray, targetArray) {
   return colorMap
 }
 
-// Example usage:
-const first = firstTypeTokens // ['apple', 'banana', 'cherry', 'date', 'elderberry', 'fig', 'grape'];
-const second = secondTypeTokens // ['banana', 'kiwi', 'fig', 'apple', 'mango'];
 
-let map
-if (first.length > second.length) {
-  map = getColorCodes(first, second)
-} else {
-  map = getColorCodes(second, first) 
-}
+process.stdin.on('data', (data) => {
+  // Supprime le saut de ligne à la fin
+  // const input = data.trim();
+  // console.log(`Donnée reçue : ${input}`);
+  var example = data.trim()
 
-console.log(
-  warning + "\n",
-  formatType(firstTypeTokens, map) + "\n",
-  to + "\n",
-  formatType(secondTypeTokens, map)
-)
-console.log('')
+  let [warning, firstType, to, secondType] = tokenizeQuotes(example)
+
+  let firstTypeTokens = tokenizeTypes(firstType)
+  let secondTypeTokens = tokenizeTypes(secondType)
+
+  // Example usage:
+  const first = firstTypeTokens // ['apple', 'banana', 'cherry', 'date', 'elderberry', 'fig', 'grape'];
+  const second = secondTypeTokens // ['banana', 'kiwi', 'fig', 'apple', 'mango'];
+
+  let map
+  if (first.length > second.length) {
+    map = getColorCodes(first, second)
+  } else {
+    map = getColorCodes(second, first) 
+  }
+
+  console.log(
+    warning + "\n",
+    formatType(firstTypeTokens, map) + "\n",
+    to + "\n",
+    formatType(secondTypeTokens, map)
+  )
+  console.log('')
+});
